@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="UBDTools offers free online tools for text, images, QR codes, calculations and everyday tasks. Fast, simple and privacy-friendly.">
+  <meta name="keywords" content="free online tools, QR generator, image compressor, word counter, calculator, UBDTools">
+  <meta name="author" content="UBDTools">
+  <link rel="canonical" href="https://ubdtools.site/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <title>UBDTools Pro — Free Online Tools</title>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./" aria-label="UBDTools home"><span class="brand-mark">U</span><span>UBD<span class="brand-accent">Tools</span><small>FREE ONLINE TOOLS</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <nav id="mainNav">
+    <a href="#tools">All Tools</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">SIMPLE · FAST · FREE</span>
+      <h1>Useful tools.<br><span>Zero hassle.</span></h1>
+      <p>Get everyday work done with free online tools for text, images, QR codes and calculations.</p>
+      <a class="primary-btn" href="#tools">Explore all tools <span>→</span></a>
+      <p class="privacy-note">🔒 Your files stay in your browser for supported tools.</p>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="glass-card"><div class="glass-head"><i></i><i></i><i></i></div><div class="fake-line long"></div><div class="fake-line"></div><div class="fake-grid"><b>TXT</b><b>QR</b><b>IMG</b><b>CALC</b></div><div class="fake-line short"></div></div></div>
+  </section>
+  <section class="tools-section" id="tools">
+    <div class="section-heading"><div><span class="eyebrow">TOOLBOX</span><h2>Choose a tool</h2><p>13 handy tools, ready to use.</p></div><input id="toolSearch" class="search" type="search" placeholder="Search tools..." aria-label="Search tools"></div>
+    <div class="tool-grid" id="toolGrid">
+      <button class="tool-card" data-tool="word"><span class="tool-icon">Aa</span><b>Word Counter</b><small>Count words, characters and lines</small></button>
+      <button class="tool-card" data-tool="case"><span class="tool-icon">Tt</span><b>Text Case Converter</b><small>Uppercase, lowercase and more</small></button>
+      <button class="tool-card" data-tool="spaces"><span class="tool-icon">≋</span><b>Remove Extra Spaces</b><small>Clean up text spacing</small></button>
+      <button class="tool-card" data-tool="reverse"><span class="tool-icon">↔</span><b>Reverse Text</b><small>Reverse letters in your text</small></button>
+      <button class="tool-card" data-tool="json"><span class="tool-icon">{ }</span><b>JSON Formatter</b><small>Format and validate JSON</small></button>
+      <button class="tool-card" data-tool="url"><span class="tool-icon">↗</span><b>URL Encoder / Decoder</b><small>Encode or decode URL text</small></button>
+      <button class="tool-card" data-tool="base64"><span class="tool-icon">64</span><b>Base64 Converter</b><small>Encode and decode Base64</small></button>
+      <button class="tool-card" data-tool="password"><span class="tool-icon">✳</span><b>Password Generator</b><small>Create a strong random password</small></button>
+      <button class="tool-card" data-tool="percentage"><span class="tool-icon">%</span><b>Percentage Calculator</b><small>Calculate a percentage</small></button>
+      <button class="tool-card" data-tool="age"><span class="tool-icon">🎂</span><b>Age Calculator</b><small>Calculate age from date of birth</small></button>
+      <button class="tool-card" data-tool="bmi"><span class="tool-icon">⚖</span><b>BMI Calculator</b><small>Estimate body mass index</small></button>
+      <button class="tool-card" data-tool="image"><span class="tool-icon">▧</span><b>Image Compressor / Resizer</b><small>Resize and compress images</small></button>
+      <button class="tool-card" data-tool="qr"><span class="tool-icon">▦</span><b>QR Code Generator</b><small>Create and download QR codes</small></button>
+    </div>
+  </section>
+  <section class="trust-strip"><div><b>13</b><span>Useful tools</span></div><div><b>Free</b><span>No subscription</span></div><div><b>Private</b><span>Browser-based processing</span></div></section>
+  <section class="info-section"><div><span class="eyebrow">MADE TO BE USEFUL</span><h2>Work smarter, in seconds.</h2></div><p>UBDTools brings simple everyday utilities together in one place. No account is required to use the tools. For supported tools, processing happens directly in your browser.</p></section>
+</main>
+<footer><a class="brand footer-brand" href="./"><span class="brand-mark">U</span><span>UBD<span class="brand-accent">Tools</span><small>FREE ONLINE TOOLS</small></span></a><div class="footer-links"><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a><a href="disclaimer.html">Disclaimer</a></div><p>© <span id="year"></span> UBDTools. All rights reserved.</p></footer>
+
+<div class="modal-backdrop" id="toolModal" aria-hidden="true">
+ <section class="tool-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-top"><div><span class="eyebrow">UBDTOOLS WORKSPACE</span><h2 id="modalTitle">Tool</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+  <div id="toolBody"></div>
+  <p class="modal-privacy">🔒 Your input is processed in your browser and is not uploaded by this page.</p>
+ </section>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script src="script.js" defer></script>
+</body></html>
