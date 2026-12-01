@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Age Calculator Online | UBDTools</title>
+<meta name="description" content="Calculate your exact age in years, months and days for free with UBDTools Age Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ubdtools.site/age-calculator.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#102c55;color:white;text-align:center;padding:25px}
+main{max-width:760px;margin:30px auto;padding:16px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+input{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:12px 0;font-size:16px}
+button{background:#1257a5;color:white;border:0;padding:13px 22px;border-radius:8px;font-size:16px;cursor:pointer}
+#result{background:#eaf2ff;padding:16px;border-radius:8px;margin-top:18px;line-height:1.8}
+a{color:#1257a5}
+</style>
+</head>
+<body>
+<header>
+<h1>Free Age Calculator</h1>
+<p>Calculate your exact age in years, months and days</p>
+</header>
+<main>
+<section class="card">
+<h2>Calculate Your Age</h2>
+<label for="dob">Enter your date of birth</label>
+<input type="date" id="dob">
+<button onclick="calculateAge()">Calculate Age</button>
+<div id="result" aria-live="polite">Your age will appear here.</div>
+</section>
+<section class="card">
+<h2>What is an Age Calculator?</h2>
+<p>An age calculator helps you find your exact age from your date of birth to today's date. It displays your age in years, months and days.</p>
+<h2>How to use this tool</h2>
+<p>Select your date of birth and click Calculate Age. Your age will appear instantly.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this age calculator free?</h3>
+<p>Yes, UBDTools provides this tool free of charge.</p>
+<h3>Can I calculate my age in days?</h3>
+<p>Yes, the calculator also displays your total age in days.</p>
+<h3>Is my date of birth uploaded?</h3>
+<p>No. Your date of birth is processed directly in your browser.</p>
+<p><a href="/">← Back to UBDTools Home</a></p>
+</section>
+</main>
+<script>
+function calculateAge(){
+const value=document.getElementById('dob').value;
+const result=document.getElementById('result');
+if(!value){result.textContent='Please select your date of birth.';return;}
+const [y,m,d]=value.split('-').map(Number);
+const today=new Date();
+today.setHours(0,0,0,0);
+const birth=new Date(y,m-1,d);
+if(birth>today){result.textContent='Date of birth cannot be in the future.';return;}
+let years=today.getFullYear()-y;
+let months=today.getMonth()-(m-1);
+let days=today.getDate()-d;
+if(days<0){
+months--;
+days+=new Date(today.getFullYear(),today.getMonth(),0).getDate();
+}
+if(months<0){years--;months+=12;}
+const totalDays=Math.floor((today-birth)/86400000);
+result.textContent=`Your age: ${years} years, ${months} months and ${days} days. Total days: ${totalDays}.`;
+}
+</script>
+</body>
+</html>
