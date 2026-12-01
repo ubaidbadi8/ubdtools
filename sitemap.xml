@@ -1,9 +1,24 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://ubdtools.site/</loc><priority>1.0</priority></url>
+
+<url>
+<loc>https://ubdtools.site/</loc>
+<priority>1.0</priority>
+</url>
+
 <url><loc>https://ubdtools.site/about.html</loc></url>
 <url><loc>https://ubdtools.site/contact.html</loc></url>
 <url><loc>https://ubdtools.site/privacy-policy.html</loc></url>
 <url><loc>https://ubdtools.site/terms.html</loc></url>
 <url><loc>https://ubdtools.site/disclaimer.html</loc></url>
+
+<url><loc>https://ubdtools.site/word-counter.html</loc></url>
+<url><loc>https://ubdtools.site/qr-code-generator.html</loc></url>
+<url><loc>https://ubdtools.site/image-compressor.html</loc></url>
+<url><loc>https://ubdtools.site/password-generator.html</loc></url>
+<url><loc>https://ubdtools.site/json-formatter.html</loc></url>
+<url><loc>https://ubdtools.site/age-calculator.html</loc></url>
+<url><loc>https://ubdtools.site/bmi-calculator.html</loc></url>
+
 </urlset>
