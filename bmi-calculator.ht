@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free BMI Calculator Online | UBDTools</title>
+<meta name="description" content="Calculate your Body Mass Index (BMI) online for free using your height and weight with UBDTools BMI Calculator.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ubdtools.site/bmi-calculator.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#102c55;color:white;text-align:center;padding:25px}
+main{max-width:760px;margin:30px auto;padding:16px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+input,select{width:100%;padding:13px;border:1px solid #ccc;border-radius:8px;margin:10px 0;font-size:16px}
+button{background:#1257a5;color:white;border:0;padding:13px 22px;border-radius:8px;font-size:16px;cursor:pointer}
+#result{background:#eaf2ff;padding:16px;border-radius:8px;margin-top:18px;line-height:1.7}
+a{color:#1257a5}
+</style>
+</head>
+<body>
+<header>
+<h1>Free BMI Calculator</h1>
+<p>Calculate your Body Mass Index online</p>
+</header>
+<main>
+<section class="card">
+<h2>Calculate Your BMI</h2>
+<label for="weight">Weight (kg)</label>
+<input type="number" id="weight" min="1" max="500" step="0.1" placeholder="Example: 65">
+<label for="height">Height (cm)</label>
+<input type="number" id="height" min="50" max="300" step="0.1" placeholder="Example: 170">
+<button onclick="calculateBMI()">Calculate BMI</button>
+<div id="result" aria-live="polite">Your BMI result will appear here.</div>
+</section>
+<section class="card">
+<h2>What is BMI?</h2>
+<p>Body Mass Index (BMI) is a screening measurement calculated using a person's weight and height. It can help provide a general indication of body size, but it does not diagnose health conditions.</p>
+<h2>How to use this tool</h2>
+<p>Enter your weight in kilograms and height in centimetres. Click Calculate BMI to see your result.</p>
+<h2>BMI Categories for Adults</h2>
+<ul>
+<li>Below 18.5: Underweight</li>
+<li>18.5–24.9: Healthy weight range</li>
+<li>25–29.9: Overweight</li>
+<li>30 or above: Obesity range</li>
+</ul>
+<p>These categories are general adult screening ranges, not a diagnosis. BMI interpretation may differ for children, teenagers and some individuals.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this BMI calculator free?</h3>
+<p>Yes, it is free to use.</p>
+<h3>Is my information uploaded?</h3>
+<p>No. Your height and weight are processed in your browser.</p>
+<p><a href="/">← Back to UBDTools Home</a></p>
+</section>
+</main>
+<script>
+function calculateBMI(){
+const w=Number(document.getElementById('weight').value);
+const h=Number(document.getElementById('height').value);
+const result=document.getElementById('result');
+if(!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||w>500||h<50||h>300){
+result.textContent='Please enter a valid weight and height.';
+return;
+}
+const bmi=w/((h/100)**2);
+let category;
+if(bmi<18.5)category='Underweight';
+else if(bmi<25)category='Healthy weight range';
+else if(bmi<30)category='Overweight';
+else category='Obesity range';
+result.textContent='Your BMI is '+bmi.toFixed(1)+'. Category: '+category+'. This is a general screening result, not a medical diagnosis.';
+}
+</script>
+</body>
+</html>
