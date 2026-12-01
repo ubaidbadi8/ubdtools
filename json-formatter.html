@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free JSON Formatter & Validator Online | UBDTools</title>
+<meta name="description" content="Format, beautify and validate JSON online for free. Find JSON syntax errors and make your data readable with UBDTools.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ubdtools.site/json-formatter.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033}
+header{background:#102c55;color:white;text-align:center;padding:25px}
+main{max-width:850px;margin:30px auto;padding:16px}
+.card{background:white;padding:24px;border-radius:14px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+textarea{width:100%;height:230px;padding:14px;border:1px solid #ccc;border-radius:8px;font:14px monospace}
+button{background:#1257a5;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:15px;cursor:pointer;margin:8px 5px 8px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#172033;color:#e6f0ff;padding:16px;border-radius:8px;min-height:60px}
+#status{font-weight:bold;margin-top:12px}
+a{color:#1257a5}
+</style>
+</head>
+<body>
+<header>
+<h1>Free JSON Formatter & Validator</h1>
+<p>Format, beautify and validate JSON online</p>
+</header>
+<main>
+<section class="card">
+<h2>JSON Formatter Tool</h2>
+<p>Paste your JSON code below and click Format JSON.</p>
+<textarea id="input" placeholder='{"name":"UBDTools","free":true}'></textarea>
+<br>
+<button onclick="formatJSON()">Format JSON</button>
+<button onclick="minifyJSON()">Minify JSON</button>
+<button onclick="clearJSON()">Clear</button>
+<div id="status" aria-live="polite"></div>
+<h3>Formatted Output</h3>
+<pre id="output">Your formatted JSON will appear here.</pre>
+<button onclick="copyJSON()">Copy Output</button>
+</section>
+<section class="card">
+<h2>What is a JSON Formatter?</h2>
+<p>A JSON formatter makes JSON data easier to read by adding indentation and line breaks. It can also validate JSON syntax and help identify errors.</p>
+<h2>How to use this tool</h2>
+<p>Paste your JSON code into the input box. Select Format JSON to beautify it or Minify JSON to remove unnecessary spaces.</p>
+<h2>Frequently Asked Questions</h2>
+<h3>Is this JSON formatter free?</h3>
+<p>Yes, it is free to use.</p>
+<h3>Does it upload my JSON data?</h3>
+<p>No. JSON formatting and validation happen directly in your browser.</p>
+<h3>What happens if my JSON is invalid?</h3>
+<p>The tool displays an error message so you can correct your JSON syntax.</p>
+<p><a href="/">← Back to UBDTools Home</a></p>
+</section>
+</main>
+<script>
+const input=document.getElementById('input');
+const output=document.getElementById('output');
+const status=document.getElementById('status');
+function formatJSON(){
+try{
+const data=JSON.parse(input.value);
+output.textContent=JSON.stringify(data,null,2);
+status.textContent='Valid JSON! Successfully formatted.';
+status.style.color='green';
+}catch(e){
+status.textContent='Invalid JSON: '+e.message;
+status.style.color='red';
+}
+}
+function minifyJSON(){
+try{
+const data=JSON.parse(input.value);
+output.textContent=JSON.stringify(data);
+status.textContent='Valid JSON! Successfully minified.';
+status.style.color='green';
+}catch(e){
+status.textContent='Invalid JSON: '+e.message;
+status.style.color='red';
+}
+}
+function clearJSON(){
+input.value='';
+output.textContent='Your formatted JSON will appear here.';
+status.textContent='';
+}
+async function copyJSON(){
+try{
+await navigator.clipboard.writeText(output.textContent);
+status.textContent='Output copied!';
+status.style.color='green';
+}catch(e){
+status.textContent='Please select and copy the output manually.';
+}
+}
+</script>
+</body>
+</html>
